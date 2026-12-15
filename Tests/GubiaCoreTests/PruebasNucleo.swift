@@ -362,3 +362,19 @@ import CryptoKit
 enum InstaladorActualizacionesPruebas {
     static func sha(_ d: Data) -> String { SHA256.hash(data: d).map { String(format: "%02x", $0) }.joined() }
 }
+
+// MARK: - Actualizaciones contra GitHub de verdad (solo con GUBIA_RED=1)
+
+@Suite("Actualizaciones en GitHub (red)", .enabled(if: ProcessInfo.processInfo.environment["GUBIA_RED"] != nil))
+struct PruebasActualizacionesRed {
+    /// Simula una Gubia "versión 0": debe encontrar la última publicada, descargarla y validarla.
+    @Test func descargaYValidaLaUltimaVersion() async throws {
+        let raiz = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let repo = try String(contentsOf: raiz.appendingPathComponent("REPOSITORIO"), encoding: .utf8)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let a = try #require(try await ComprobadorActualizaciones(repositorio: repo, versionActual: "0").comprobar())
+        let app = try await InstaladorActualizaciones().preparar(a, versionActual: "0")
+        #expect(FileManager.default.fileExists(atPath: app.appendingPathComponent("Contents/MacOS/Gubia").path))
+        print("Versión publicada: \(a.version)\nNovedades:\n\(a.novedades)")
+    }
+}

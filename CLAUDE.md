@@ -21,6 +21,7 @@ en el aviso de actualización).
     scripts/pruebas.sh      # batería completa: núcleo + app de verdad (fps, memoria, menús, capturas)
     scripts/compilar.sh     # deja Gubia.app en la raíz y build/Gubia.zip (+ .sha256)
     scripts/publicar.sh     # pruebas + compilar + release en GitHub (la app se actualiza sola)
+    GUBIA_RED=1 swift test --filter PruebasActualizacionesRed   # tras publicar: la release se descarga y valida bien
 
 `scripts/pruebas.sh` debe acabar en "Todo correcto" antes de publicar. Las capturas quedan en
 `build/pruebas/capturas/` (las vistas SwiftUI con cristal no siempre salen fieles en ellas).
