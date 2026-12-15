@@ -1,0 +1,6 @@
+.build/
+build/
+Gubia.app/
+Versiones anteriores/
+.DS_Store
+.swiftpm/
